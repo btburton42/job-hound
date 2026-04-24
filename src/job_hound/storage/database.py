@@ -496,10 +496,15 @@ class FeedbackDatabaseManager(DatabaseManager):
             )
 
             if not db_rating:
-                db_rating = CompanyRatingModel(company_name=company_name)
+                db_rating = CompanyRatingModel(
+                    company_name=company_name,
+                    review_count=0,
+                    pass_count=0,
+                    fail_count=0,
+                )
                 session.add(db_rating)
 
-            db_rating.review_count += 1
+            db_rating.review_count = (db_rating.review_count or 0) + 1
             if verdict == ReviewVerdict.PASS:
                 db_rating.pass_count += 1
             elif verdict == ReviewVerdict.FAIL:
