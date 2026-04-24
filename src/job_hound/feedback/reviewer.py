@@ -145,7 +145,39 @@ class InteractiveReviewer:
             console.print("[yellow]Invalid choice. Type h for help.[/yellow]")
 
         if verdict == ReviewVerdict.SKIP:
-            return None
+            # Allow adding a note about why skipped
+            console.print("\n[dim]Why are you skipping this lead?[/dim]")
+            console.print("  [1] Not enough information in description")
+            console.print("  [2] Need to research company first")  
+            console.print("  [3] Interested but not ready to apply")
+            console.print("  [4] Other (type your own note)")
+            console.print("  [Enter] Just skip without note")
+            
+            skip_reason = console.input("Choice [1-4]: ").strip()
+            notes = ""
+            
+            if skip_reason == "1":
+                notes = "Skip: Insufficient job description - need more details"
+            elif skip_reason == "2":
+                notes = "Skip: Need to research company before deciding"
+            elif skip_reason == "3":
+                notes = "Skip: Interested but not ready to apply yet"
+            elif skip_reason == "4":
+                notes = console.input("Your note: ").strip()
+                if notes:
+                    notes = f"Skip: {notes}"
+            
+            # Create a skip review with note
+            features = self.extractor.extract_all_features(lead)
+            review = JobReview(
+                job_id=lead.id,
+                verdict=verdict,
+                criteria=[],
+                notes=notes,
+                extracted_features=features,
+            )
+            console.print(f"[yellow]↷ Skipped with note[/yellow]\n")
+            return review
 
         # Get criteria
         criteria = self._select_criteria(verdict)
