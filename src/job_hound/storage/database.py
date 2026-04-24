@@ -21,6 +21,7 @@ from sqlalchemy.orm import declarative_base, sessionmaker
 
 from job_hound.core.models import JobLead, LeadSource, WorkLocation, JobType, ExperienceLevel
 from job_hound.config.settings import get_settings
+from job_hound.feedback.models import ReviewVerdict, ReviewCriteria
 
 logger = structlog.get_logger()
 
