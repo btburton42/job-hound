@@ -98,8 +98,6 @@
       container: tr
       title: td:nth-child(1)
       company: td:nth-child(2)
-      location: td:nth-child(3)
-      link: td:nth-child(1) a
   notes: BetaNYC civic tech community jobs board
   tags:
   - civic-tech
@@ -436,3 +434,958 @@
   tags:
   - nonprofit
   - social-impact
+
+# NEW ADDITIONS - Government/Civic Tech Companies
+- name: a1m_solutions
+  source_type: html
+  url: https://www.a1msolutions.com/careers
+  enabled: true
+  keywords:
+  - engineer
+  - developer
+  - technology
+  excluded_keywords: []
+  leads_found: 0
+  leads_reviewed: 0
+  pass_count: 0
+  pass_rate: 0.0
+  last_run: null
+  parameters:
+    selectors:
+      container: .job, .career, .position
+      title: h2, h3, h4, .title
+      link: a
+  notes: A1M Solutions - Distributed government tech consulting
+  tags:
+  - civic-tech
+  - government
+  - consulting
+  - distributed
+
+- name: ad_hoc
+  source_type: html
+  url: https://adhocteam.us/join/
+  enabled: true
+  keywords:
+  - engineer
+  - developer
+  - technology
+  excluded_keywords: []
+  leads_found: 0
+  leads_reviewed: 0
+  pass_count: 0
+  pass_rate: 0.0
+  last_run: null
+  parameters:
+    selectors:
+      container: .job, .position, .career
+      title: h2, h3, h4, .title
+      link: a
+  notes: Ad Hoc - Distributed digital government services
+  tags:
+  - civic-tech
+  - government
+  - veterans
+  - distributed
+
+- name: aclu_product_tech
+  source_type: html
+  url: https://www.aclu.org/careers?state=27
+  enabled: true
+  keywords:
+  - engineer
+  - developer
+  - technology
+  - product
+  excluded_keywords: []
+  leads_found: 0
+  leads_reviewed: 0
+  pass_count: 0
+  pass_rate: 0.0
+  last_run: null
+  parameters:
+    selectors:
+      container: .job, .position, .career
+      title: h2, h3, h4, .title
+      link: a
+  notes: ACLU Product & Technology Department
+  tags:
+  - nonprofit
+  - legal
+  - digital-rights
+  - civil-liberties
+
+- name: beeck_center
+  source_type: html
+  url: https://beeckcenter.georgetown.edu/jobs/
+  enabled: true
+  keywords:
+  - technology
+  - policy
+  - research
+  excluded_keywords: []
+  leads_found: 0
+  leads_reviewed: 0
+  pass_count: 0
+  pass_rate: 0.0
+  last_run: null
+  parameters:
+    selectors:
+      container: .job, .position, article
+      title: h2, h3, .title
+      link: a
+  notes: Beeck Center at Georgetown University - Social impact + innovation
+  tags:
+  - civic-tech
+  - research
+  - policy
+  - education
+
+- name: beta_nyc_categorized
+  source_type: html
+  url: https://beta.nyc/category/jobs/
+  enabled: true
+  keywords:
+  - technology
+  - civic
+  - data
+  excluded_keywords: []
+  leads_found: 0
+  leads_reviewed: 0
+  pass_count: 0
+  pass_rate: 0.0
+  last_run: null
+  parameters:
+    selectors:
+      container: article, .post
+      title: h2, h3, .title
+      link: a
+  notes: BetaNYC jobs category (different from talk.beta.nyc)
+  tags:
+  - civic-tech
+  - nyc
+  - community
+
+- name: blue_ridge_labs
+  source_type: html
+  url: https://labs.robinhood.org/
+  enabled: true
+  keywords:
+  - technology
+  - social-impact
+  - fellow
+  excluded_keywords: []
+  leads_found: 0
+  leads_reviewed: 0
+  pass_count: 0
+  pass_rate: 0.0
+  last_run: null
+  parameters:
+    selectors:
+      container: .job, .fellowship, .position
+      title: h2, h3, h4, .title
+      link: a
+  notes: Blue Ridge Labs (Robin Hood Foundation) - Tech for social good
+  tags:
+  - civic-tech
+  - fellowship
+  - social-impact
+  - nonprofit
+
+- name: brooklyn_museum
+  source_type: html
+  url: https://www.brooklynmuseum.org/about/careers
+  enabled: true
+  keywords:
+  - technology
+  - digital
+  - web
+  excluded_keywords: []
+  leads_found: 0
+  leads_reviewed: 0
+  pass_count: 0
+  pass_rate: 0.0
+  last_run: null
+  parameters:
+    selectors:
+      container: .job, .position, .career
+      title: h2, h3, h4, .title
+      link: a
+  notes: Brooklyn Museum - Arts & culture tech
+  tags:
+  - arts
+  - culture
+  - museum
+  - nonprofit
+  - nyc
+
+- name: cartodb
+  source_type: html
+  url: https://carto.com/careers/
+  enabled: true
+  keywords:
+  - engineer
+  - developer
+  - geospatial
+  - data
+  excluded_keywords: []
+  leads_found: 0
+  leads_reviewed: 0
+  pass_count: 0
+  pass_rate: 0.0
+  last_run: null
+  parameters:
+    selectors:
+      container: .job, .position, .career
+      title: h2, h3, h4, .title
+      link: a
+  notes: CARTO - Location intelligence & geospatial data
+  tags:
+  - geospatial
+  - data
+  - maps
+  - location-intelligence
+
+- name: casebook
+  source_type: html
+  url: https://www.casebook.net/jobs/
+  enabled: true
+  keywords:
+  - engineer
+  - developer
+  - technology
+  excluded_keywords: []
+  leads_found: 0
+  leads_reviewed: 0
+  pass_count: 0
+  pass_rate: 0.0
+  last_run: null
+  parameters:
+    selectors:
+      container: .job, .position, .career
+      title: h2, h3, h4, .title
+      link: a
+  notes: Casebook - Human services software
+  tags:
+  - civic-tech
+  - social-services
+  - govtech
+
+- name: citybase
+  source_type: html
+  url: https://thecitybase.com/careers
+  enabled: true
+  keywords:
+  - engineer
+  - developer
+  - payments
+  excluded_keywords: []
+  leads_found: 0
+  leads_reviewed: 0
+  pass_count: 0
+  pass_rate: 0.0
+  last_run: null
+  parameters:
+    selectors:
+      container: .job, .position, .career
+      title: h2, h3, h4, .title
+      link: a
+  notes: CityBase - Government payments & services platform
+  tags:
+  - civic-tech
+  - govtech
+  - payments
+  - government
+
+- name: civicactions
+  source_type: html
+  url: https://civicactions.com/careers/
+  enabled: true
+  keywords:
+  - engineer
+  - developer
+  - technology
+  excluded_keywords: []
+  leads_found: 0
+  leads_reviewed: 0
+  pass_count: 0
+  pass_rate: 0.0
+  last_run: null
+  parameters:
+    selectors:
+      container: .job, .position, .career
+      title: h2, h3, h4, .title
+      link: a
+  notes: CivicActions - Agile government transformation
+  tags:
+  - civic-tech
+  - government
+  - agile
+  - digital-transformation
+
+- name: corbalt
+  source_type: html
+  url: https://www.corbalt.com/
+  enabled: true
+  keywords:
+  - engineer
+  - developer
+  - technology
+  excluded_keywords: []
+  leads_found: 0
+  leads_reviewed: 0
+  pass_count: 0
+  pass_rate: 0.0
+  last_run: null
+  parameters:
+    selectors:
+      container: .job, .position, .career
+      title: h2, h3, h4, .title
+      link: a
+  notes: Corbalt - Distributed, NYC presence, government modernization
+  tags:
+  - civic-tech
+  - government
+  - modernization
+  - distributed
+  - nyc
+
+- name: data_society
+  source_type: html
+  url: http://www.datasociety.net/
+  enabled: true
+  keywords:
+  - researcher
+  - technology
+  - policy
+  excluded_keywords: []
+  leads_found: 0
+  leads_reviewed: 0
+  pass_count: 0
+  pass_rate: 0.0
+  last_run: null
+  parameters:
+    selectors:
+      container: .job, .position, article
+      title: h2, h3, h4, .title
+      link: a
+  notes: Data & Society - Research institute on tech & society
+  tags:
+  - research
+  - policy
+  - technology
+  - ethics
+
+- name: datakind
+  source_type: html
+  url: http://www.datakind.org/
+  enabled: true
+  keywords:
+  - data
+  - scientist
+  - engineer
+  - volunteer
+  excluded_keywords: []
+  leads_found: 0
+  leads_reviewed: 0
+  pass_count: 0
+  pass_rate: 0.0
+  last_run: null
+  parameters:
+    selectors:
+      container: .job, .position, .opportunity
+      title: h2, h3, h4, .title
+      link: a
+  notes: DataKind - Data science for social good
+  tags:
+  - data
+  - social-impact
+  - nonprofit
+  - volunteer
+
+- name: engine_room
+  source_type: html
+  url: https://www.theengineroom.org/jobs/
+  enabled: true
+  keywords:
+  - technology
+  - advocacy
+  - data
+  excluded_keywords: []
+  leads_found: 0
+  leads_reviewed: 0
+  pass_count: 0
+  pass_rate: 0.0
+  last_run: null
+  parameters:
+    selectors:
+      container: .job, .position, .career
+      title: h2, h3, h4, .title
+      link: a
+  notes: The Engine Room - Distributed, helps activists use data
+  tags:
+  - civic-tech
+  - advocacy
+  - data
+  - distributed
+
+- name: federal_gov_tts
+  source_type: html
+  url: https://join.tts.gsa.gov
+  enabled: true
+  keywords:
+  - engineer
+  - designer
+  - product
+  - technology
+  excluded_keywords: []
+  leads_found: 0
+  leads_reviewed: 0
+  pass_count: 0
+  pass_rate: 0.0
+  last_run: null
+  parameters:
+    selectors:
+      container: .job, .position, article
+      title: h2, h3, h4, .title
+      link: a
+  notes: Federal TTS (18F replacement) - Technology Transformation Services
+  tags:
+  - government
+  - federal
+  - digital-transformation
+
+- name: census_xd
+  source_type: html
+  url: https://www.xd.gov/apply/
+  enabled: true
+  keywords:
+  - designer
+  - researcher
+  - technology
+  excluded_keywords: []
+  leads_found: 0
+  leads_reviewed: 0
+  pass_count: 0
+  pass_rate: 0.0
+  last_run: null
+  parameters:
+    selectors:
+      container: .job, .position, article
+      title: h2, h3, h4, .title
+      link: a
+  notes: Census xD - Distributed design & tech for Census Bureau
+  tags:
+  - government
+  - census
+  - design
+  - distributed
+
+- name: opm_lab
+  source_type: html
+  url: https://lab.opm.gov/about-us/our-team/
+  enabled: true
+  keywords:
+  - innovation
+  - technology
+  - design
+  excluded_keywords: []
+  leads_found: 0
+  leads_reviewed: 0
+  pass_count: 0
+  pass_rate: 0.0
+  last_run: null
+  parameters:
+    selectors:
+      container: .job, .position, article
+      title: h2, h3, h4, .title
+      link: a
+  notes: The Lab at OPM - Federal innovation lab, distributed with NYC
+  tags:
+  - government
+  - federal
+  - innovation
+  - distributed
+
+- name: free_law_project
+  source_type: html
+  url: https://free.law/hiring/
+  enabled: true
+  keywords:
+  - engineer
+  - developer
+  - legal
+  excluded_keywords: []
+  leads_found: 0
+  leads_reviewed: 0
+  pass_count: 0
+  pass_rate: 0.0
+  last_run: null
+  parameters:
+    selectors:
+      container: .job, .position, article
+      title: h2, h3, h4, .title
+      link: a
+  notes: Free Law Project - Legal tech, CourtListener, RECAP
+  tags:
+  - legal
+  - civic-tech
+  - nonprofit
+  - open-data
+
+- name: govlab
+  source_type: html
+  url: http://thegovlab.org/
+  enabled: true
+  keywords:
+  - research
+  - policy
+  - technology
+  excluded_keywords: []
+  leads_found: 0
+  leads_reviewed: 0
+  pass_count: 0
+  pass_rate: 0.0
+  last_run: null
+  parameters:
+    selectors:
+      container: .job, .position, .fellowship
+      title: h2, h3, h4, .title
+      link: a
+  notes: The GovLab - NYU, governance innovation research
+  tags:
+  - research
+  - civic-tech
+  - policy
+  - nyu
+
+- name: hangar
+  source_type: html
+  url: https://www.hangar.is/careers
+  enabled: true
+  keywords:
+  - engineer
+  - developer
+  - design
+  excluded_keywords: []
+  leads_found: 0
+  leads_reviewed: 0
+  pass_count: 0
+  pass_rate: 0.0
+  last_run: null
+  parameters:
+    selectors:
+      container: .job, .position, .career
+      title: h2, h3, h4, .title
+      link: a
+  notes: Hangar - Digital products for progressive causes
+  tags:
+  - progressive
+  - nonprofit
+  - digital-products
+
+- name: justfix_nyc
+  source_type: html
+  url: https://justfix.breezy.hr/
+  enabled: true
+  keywords:
+  - engineer
+  - developer
+  - housing
+  excluded_keywords: []
+  leads_found: 0
+  leads_reviewed: 0
+  pass_count: 0
+  pass_rate: 0.0
+  last_run: null
+  parameters:
+    selectors:
+      container: .job, .position, .career
+      title: h2, h3, h4, .title
+      link: a
+  notes: JustFix.nyc - Housing justice technology (uses Breezy HR)
+  tags:
+  - housing
+  - justice
+  - nyc
+  - civic-tech
+
+- name: nava
+  source_type: html
+  url: https://www.navapbc.com/careers/
+  enabled: true
+  keywords:
+  - engineer
+  - designer
+  - product
+  excluded_keywords: []
+  leads_found: 0
+  leads_reviewed: 0
+  pass_count: 0
+  pass_rate: 0.0
+  last_run: null
+  parameters:
+    selectors:
+      container: .job, .position, .career
+      title: h2, h3, h4, .title
+      link: a
+  notes: Nava - Government digital services (healthcare focus)
+  tags:
+  - government
+  - healthcare
+  - civic-tech
+
+- name: nuna
+  source_type: html
+  url: https://www.nuna.com/careers/
+  enabled: true
+  keywords:
+  - engineer
+  - data
+  - healthcare
+  excluded_keywords: []
+  leads_found: 0
+  leads_reviewed: 0
+  pass_count: 0
+  pass_rate: 0.0
+  last_run: null
+  parameters:
+    selectors:
+      container: .job, .position, .career
+      title: h2, h3, h4, .title
+      link: a
+  notes: Nuna - Healthcare data, somewhat distributed
+  tags:
+  - healthcare
+  - data
+  - civic-tech
+
+- name: nj_office_innovation
+  source_type: html
+  url: https://innovation.nj.gov/join.html
+  enabled: true
+  keywords:
+  - engineer
+  - designer
+  - technology
+  excluded_keywords: []
+  leads_found: 0
+  leads_reviewed: 0
+  pass_count: 0
+  pass_rate: 0.0
+  last_run: null
+  parameters:
+    selectors:
+      container: .job, .position, .opportunity
+      title: h2, h3, h4, .title
+      link: a
+  notes: NJ Office of Innovation - State government innovation
+  tags:
+  - government
+  - state
+  - new-jersey
+  - innovation
+
+- name: nyc_civic_jobs
+  source_type: html
+  url: https://civicjobs.nyc/
+  enabled: true
+  keywords:
+  - technology
+  - engineer
+  - designer
+  excluded_keywords: []
+  leads_found: 0
+  leads_reviewed: 0
+  pass_count: 0
+  pass_rate: 0.0
+  last_run: null
+  parameters:
+    selectors:
+      container: .job, .position, article
+      title: h2, h3, h4, .title
+      link: a
+  notes: NYC Civic Jobs - Alternative view of NYC government jobs
+  tags:
+  - government
+  - nyc
+  - civic-tech
+
+- name: nyc_city_council
+  source_type: html
+  url: https://council.nyc.gov/jobs/
+  enabled: true
+  keywords:
+  - technology
+  - data
+  excluded_keywords: []
+  leads_found: 0
+  leads_reviewed: 0
+  pass_count: 0
+  pass_rate: 0.0
+  last_run: null
+  parameters:
+    selectors:
+      container: .job, .position, article
+      title: h2, h3, h4, .title
+      link: a
+  notes: NYC City Council - Legislative tech
+  tags:
+  - government
+  - nyc
+  - legislative
+
+- name: nyc_build
+  source_type: html
+  url: http://buildwithnyc.github.io/
+  enabled: true
+  keywords:
+  - engineer
+  - data
+  - designer
+  excluded_keywords: []
+  leads_found: 0
+  leads_reviewed: 0
+  pass_count: 0
+  pass_rate: 0.0
+  last_run: null
+  parameters:
+    selectors:
+      container: .job, .position, .opportunity
+      title: h2, h3, h4, .title
+      link: a
+  notes: NYC Mayor's Office for Economic Opportunity - Social services tech
+  tags:
+  - government
+  - nyc
+  - social-services
+
+- name: nyc_oit
+  source_type: html
+  url: https://www.nyc.gov/content/oti/pages/working-at-oti
+  enabled: true
+  keywords:
+  - engineer
+  - technology
+  - cybersecurity
+  excluded_keywords: []
+  leads_found: 0
+  leads_reviewed: 0
+  pass_count: 0
+  pass_rate: 0.0
+  last_run: null
+  parameters:
+    selectors:
+      container: .job, .position, article
+      title: h2, h3, h4, .title
+      link: a
+  notes: NYC Office of Technology and Innovation
+  tags:
+  - government
+  - nyc
+  - technology
+  - citywide
+
+- name: nyc_planning_labs
+  source_type: html
+  url: https://planninglabs.nyc/
+  enabled: true
+  keywords:
+  - engineer
+  - urban-planning
+  - geospatial
+  excluded_keywords: []
+  leads_found: 0
+  leads_reviewed: 0
+  pass_count: 0
+  pass_rate: 0.0
+  last_run: null
+  parameters:
+    selectors:
+      container: .job, .position, article
+      title: h2, h3, h4, .title
+      link: a
+  notes: NYC Planning Labs - Urban planning + geospatial tech
+  tags:
+  - government
+  - nyc
+  - urban-planning
+  - geospatial
+
+- name: propel
+  source_type: html
+  url: https://www.propel.app/careers/
+  enabled: true
+  keywords:
+  - engineer
+  - fintech
+  - social-impact
+  excluded_keywords: []
+  leads_found: 0
+  leads_reviewed: 0
+  pass_count: 0
+  pass_rate: 0.0
+  last_run: null
+  parameters:
+    selectors:
+      container: .job, .position, .career
+      title: h2, h3, h4, .title
+      link: a
+  notes: Propel - Fintech for low-income Americans (SNAP, benefits)
+  tags:
+  - fintech
+  - social-impact
+  - benefits
+
+- name: skylight_digital
+  source_type: html
+  url: https://skylight.digital/join/
+  enabled: true
+  keywords:
+  - engineer
+  - designer
+  - product
+  excluded_keywords: []
+  leads_found: 0
+  leads_reviewed: 0
+  pass_count: 0
+  pass_rate: 0.0
+  last_run: null
+  parameters:
+    selectors:
+      container: .job, .position, .career
+      title: h2, h3, h4, .title
+      link: a
+  notes: Skylight Digital - Distributed, government digital services
+  tags:
+  - government
+  - civic-tech
+  - distributed
+
+- name: thorn
+  source_type: html
+  url: https://www.thorn.org/careers/
+  enabled: true
+  keywords:
+  - engineer
+  - data
+  - technology
+  excluded_keywords: []
+  leads_found: 0
+  leads_reviewed: 0
+  pass_count: 0
+  pass_rate: 0.0
+  last_run: null
+  parameters:
+    selectors:
+      container: .job, .position, .career
+      title: h2, h3, h4, .title
+      link: a
+  notes: Thorn - Tech to combat child sexual abuse
+  tags:
+  - nonprofit
+  - safety
+  - technology
+
+- name: truss
+  source_type: html
+  url: https://truss.works/jobs/
+  enabled: true
+  keywords:
+  - engineer
+  - infrastructure
+  - devops
+  excluded_keywords: []
+  leads_found: 0
+  leads_reviewed: 0
+  pass_count: 0
+  pass_rate: 0.0
+  last_run: null
+  parameters:
+    selectors:
+      container: .job, .position, .career
+      title: h2, h3, h4, .title
+      link: a
+  notes: Truss - Remote infrastructure & platform engineering
+  tags:
+  - infrastructure
+  - devops
+  - platform
+  - remote
+
+- name: united_nations
+  source_type: html
+  url: https://careers.un.org/
+  enabled: true
+  keywords:
+  - technology
+  - information
+  - systems
+  excluded_keywords: []
+  leads_found: 0
+  leads_reviewed: 0
+  pass_count: 0
+  pass_rate: 0.0
+  last_run: null
+  parameters:
+    selectors:
+      container: .job, .position, .vacancy
+      title: h2, h3, h4, .title
+      link: a
+  notes: United Nations careers - International tech roles
+  tags:
+  - international
+  - government
+  - un
+
+- name: upsolve
+  source_type: html
+  url: https://upsolve.org/careers
+  enabled: true
+  keywords:
+  - engineer
+  - legal
+  - technology
+  excluded_keywords: []
+  leads_found: 0
+  leads_reviewed: 0
+  pass_count: 0
+  pass_rate: 0.0
+  last_run: null
+  parameters:
+    selectors:
+      container: .job, .position, .career
+      title: h2, h3, h4, .title
+      link: a
+  notes: Upsolve - Bankruptcy & debt relief technology
+  tags:
+  - legal
+  - nonprofit
+  - social-impact
+  - fintech
+
+- name: vera_institute
+  source_type: html
+  url: https://www.vera.org/careers
+  enabled: true
+  keywords:
+  - technology
+  - data
+  - research
+  excluded_keywords: []
+  leads_found: 0
+  leads_reviewed: 0
+  pass_count: 0
+  pass_rate: 0.0
+  last_run: null
+  parameters:
+    selectors:
+      container: .job, .position, .career
+      title: h2, h3, h4, .title
+      link: a
+  notes: Vera Institute of Justice - Criminal justice reform tech
+  tags:
+  - justice
+  - nonprofit
+  - research
+  - criminal-justice
