@@ -31,31 +31,48 @@ class RemoteCoSource(DiscoverySource):
         """Scrape Remote.co for job listings."""
         leads: list[JobLead] = []
 
-        async with aiohttp.ClientSession() as session:
-            async with session.get(
-                self.base_url,
-                timeout=aiohttp.ClientTimeout(total=self.settings.request_timeout),
-                headers={
-                    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
-                },
-            ) as response:
-                if response.status != 200:
-                    self.logger.error("fetch_failed", status=response.status)
-                    return leads
+        try:
+            async with aiohttp.ClientSession() as session:
+                async with session.get(
+                    self.base_url,
+                    timeout=aiohttp.ClientTimeout(total=self.settings.request_timeout),
+                    headers={
+                        "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+                        "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8",
+                        "Accept-Language": "en-US,en;q=0.5",
+                    },
+                ) as response:
+                    if response.status != 200:
+                        self.logger.error("fetch_failed", status=response.status, url=self.base_url)
+                        return leads
 
-                html = await response.text()
-                soup = BeautifulSoup(html, "lxml")
+                    html = await response.text()
+                    self.logger.debug("fetch_success", content_length=len(html))
 
-                # Parse job cards
-                job_cards = soup.find_all("a", class_="card", limit=limit)
+                    soup = BeautifulSoup(html, "lxml")
 
-                for card in job_cards:
-                    try:
-                        lead = self._parse_card(card)
-                        if lead and any(kw.lower() in lead.title.lower() for kw in keywords):
-                            leads.append(lead)
-                    except Exception as e:
-                        self.logger.error("parse_error", error=str(e))
+                    # Try multiple selectors since site structure may vary
+                    job_cards = soup.find_all("a", class_="card", limit=limit)
+
+                    if not job_cards:
+                        # Try alternative selectors
+                        job_cards = soup.find_all("div", class_="job-card", limit=limit)
+                    if not job_cards:
+                        job_cards = soup.find_all("article", limit=limit)
+
+                    self.logger.debug("found_job_cards", count=len(job_cards))
+
+                    for card in job_cards:
+                        try:
+                            lead = self._parse_card(card)
+                            if lead and any(kw.lower() in lead.title.lower() for kw in keywords):
+                                leads.append(lead)
+                        except Exception as e:
+                            self.logger.error("parse_error", error=str(e))
+
+        except Exception as e:
+            self.logger.error("discovery_failed", error=str(e), error_type=type(e).__name__)
+            return leads
 
         return leads
 

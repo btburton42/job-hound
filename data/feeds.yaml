@@ -1,0 +1,438 @@
+# Job Hound Feed Configuration
+# This file is gitignored for privacy
+
+# Core Tech Sources
+- name: remotive
+  source_type: api
+  url: https://remotive.com/api/remote-jobs
+  enabled: true
+  keywords:
+  - python
+  - senior
+  - staff
+  - principal
+  excluded_keywords: []
+  leads_found: 0
+  leads_reviewed: 0
+  pass_count: 0
+  pass_rate: 0.0
+  last_run: null
+  parameters: {}
+  notes: ''
+  tags:
+  - reliable
+  - tech-focused
+
+- name: we_work_remotely
+  source_type: rss
+  url: https://weworkremotely.com/categories/remote-programming-jobs.rss
+  enabled: true
+  keywords:
+  - python
+  - engineering
+  excluded_keywords: []
+  leads_found: 0
+  leads_reviewed: 0
+  pass_count: 0
+  pass_rate: 0.0
+  last_run: null
+  parameters: {}
+  notes: ''
+  tags:
+  - reliable
+  - established
+
+- name: remote_co
+  source_type: scraper
+  url: https://remote.co/remote-jobs/developer
+  enabled: true
+  keywords:
+  - python
+  - software
+  excluded_keywords: []
+  leads_found: 0
+  leads_reviewed: 0
+  pass_count: 0
+  pass_rate: 0.0
+  last_run: null
+  parameters: {}
+  notes: ''
+  tags:
+  - reliable
+
+- name: hacker_news
+  source_type: api
+  url: https://hacker-news.firebaseio.com/v0
+  enabled: true
+  keywords:
+  - who is hiring
+  excluded_keywords: []
+  leads_found: 0
+  leads_reviewed: 0
+  pass_count: 0
+  pass_rate: 0.0
+  last_run: null
+  parameters: {}
+  notes: ''
+  tags:
+  - high-quality
+  - monthly
+
+# Civic Tech / Government Sources
+- name: betanyc
+  source_type: html
+  url: https://talk.beta.nyc/c/jobs
+  enabled: true
+  keywords:
+  - technology
+  - engineer
+  - developer
+  excluded_keywords: []
+  leads_found: 0
+  leads_reviewed: 0
+  pass_count: 0
+  pass_rate: 0.0
+  last_run: null
+  parameters:
+    selectors:
+      container: tr
+      title: td:nth-child(1)
+      company: td:nth-child(2)
+      location: td:nth-child(3)
+      link: td:nth-child(1) a
+  notes: BetaNYC civic tech community jobs board
+  tags:
+  - civic-tech
+  - nyc
+
+- name: cfa_public_interest
+  source_type: lever
+  url: https://jobs.codeforamerica.org/
+  enabled: true
+  keywords:
+  - engineer
+  - developer
+  - technology
+  excluded_keywords: []
+  leads_found: 0
+  leads_reviewed: 0
+  pass_count: 0
+  pass_rate: 0.0
+  last_run: null
+  parameters: {}
+  notes: Code for America Public Interest Tech Job Board
+  tags:
+  - civic-tech
+  - nonprofit
+
+- name: compiler
+  source_type: manual
+  url: https://docs.google.com/document/d/1IEiM_J94pa6iqzQOwKRep_kcjlkKCzXzSE2ujw8X6hc/edit
+  enabled: false
+  keywords: []
+  excluded_keywords: []
+  leads_found: 0
+  leads_reviewed: 0
+  pass_count: 0
+  pass_rate: 0.0
+  last_run: null
+  parameters: {}
+  notes: Compiler Civic Tech Career Resources (Google Doc - manual check)
+  tags:
+  - civic-tech
+  - resources
+
+- name: cool_govtech
+  source_type: html
+  url: https://billhunt.dev/jobs/
+  enabled: true
+  keywords:
+  - technology
+  - engineer
+  excluded_keywords: []
+  leads_found: 0
+  leads_reviewed: 0
+  pass_count: 0
+  pass_rate: 0.0
+  last_run: null
+  parameters:
+    selectors:
+      container: .job, .listing, article
+      title: h2, h3, .title
+      company: .company
+      location: .location
+      link: a
+  notes: Cool Govtech Jobs by Bill Hunt
+  tags:
+  - civic-tech
+  - government
+
+- name: design_gigs_good
+  source_type: html
+  url: https://www.designgigsforgood.org/
+  enabled: true
+  keywords:
+  - design
+  - technology
+  excluded_keywords: []
+  leads_found: 0
+  leads_reviewed: 0
+  pass_count: 0
+  pass_rate: 0.0
+  last_run: null
+  parameters:
+    selectors:
+      container: .job, .gig, article
+      title: h2, h3, .title
+      company: .organization
+      link: a
+  notes: Design Gigs for Good
+  tags:
+  - design
+  - nonprofit
+  - civic-tech
+
+- name: digital_rights
+  source_type: html
+  url: https://www.digitalrights.community/job-board
+  enabled: true
+  keywords:
+  - technology
+  - engineer
+  - developer
+  excluded_keywords: []
+  leads_found: 0
+  leads_reviewed: 0
+  pass_count: 0
+  pass_rate: 0.0
+  last_run: null
+  parameters:
+    selectors:
+      container: .job, .listing, article
+      title: h2, h3
+      company: .company, .org
+      link: a
+  notes: Digital Rights Job Board
+  tags:
+  - civic-tech
+  - digital-rights
+
+- name: public_sector_jobboard
+  source_type: substack
+  url: https://publicsectorjobboard.substack.com/
+  enabled: true
+  keywords: []
+  excluded_keywords: []
+  leads_found: 0
+  leads_reviewed: 0
+  pass_count: 0
+  pass_rate: 0.0
+  last_run: null
+  parameters: {}
+  notes: '#PublicSectorJobBoard on Substack'
+  tags:
+  - civic-tech
+  - government
+  - newsletter
+
+- name: techcongress_policy
+  source_type: lever
+  url: https://www.techcongress.io/policy-opportunities
+  enabled: true
+  keywords:
+  - technology
+  - engineer
+  - fellow
+  excluded_keywords: []
+  leads_found: 0
+  leads_reviewed: 0
+  pass_count: 0
+  pass_rate: 0.0
+  last_run: null
+  parameters: {}
+  notes: TechCongress Policy Opportunities for Technologists
+  tags:
+  - civic-tech
+  - policy
+  - fellowship
+
+- name: tekalo
+  source_type: html
+  url: https://www.tekalo.org/
+  enabled: true
+  keywords:
+  - technology
+  - engineer
+  - developer
+  excluded_keywords: []
+  leads_found: 0
+  leads_reviewed: 0
+  pass_count: 0
+  pass_rate: 0.0
+  last_run: null
+  parameters:
+    selectors:
+      container: .opportunity, .job, [class*='role']
+      title: h3, h4, .title
+      company: .org, .company
+      link: a
+  notes: Tekalo - tech for good jobs
+  tags:
+  - civic-tech
+  - nonprofit
+  - tech-for-good
+
+- name: justicetech_download
+  source_type: substack
+  url: https://justicetech.substack.com/
+  enabled: true
+  keywords: []
+  excluded_keywords: []
+  leads_found: 0
+  leads_reviewed: 0
+  pass_count: 0
+  pass_rate: 0.0
+  last_run: null
+  parameters: {}
+  notes: The JusticeTech Download on Substack
+  tags:
+  - civic-tech
+  - justice
+  - newsletter
+
+- name: opengovjobs
+  source_type: html
+  url: http://www.opengovjobs.org/
+  enabled: true
+  keywords:
+  - technology
+  - engineer
+  excluded_keywords: []
+  leads_found: 0
+  leads_reviewed: 0
+  pass_count: 0
+  pass_rate: 0.0
+  last_run: null
+  parameters:
+    selectors:
+      container: .job, .listing
+      title: h3, h4, .title
+      company: .company, .org
+      location: .location
+      link: a
+  notes: OpenGovJobs
+  tags:
+  - civic-tech
+  - government
+
+- name: pivot_to_civic
+  source_type: manual
+  url: https://blog.codingitforward.com/entry-level-civic-tech-roles-are-difficult-to-find-so-heres-what-we-re-doing-about-it-f6db6fb8611d
+  enabled: false
+  keywords: []
+  excluded_keywords: []
+  leads_found: 0
+  leads_reviewed: 0
+  pass_count: 0
+  pass_rate: 0.0
+  last_run: null
+  parameters: {}
+  notes: Pivot to Civic - entry-level civic tech jobs (Coding it Forward blog - manual check)
+  tags:
+  - civic-tech
+  - entry-level
+
+- name: recoding_america
+  source_type: html
+  url: https://www.recodingamerica.us/take-action
+  enabled: true
+  keywords:
+  - technology
+  - engineer
+  excluded_keywords: []
+  leads_found: 0
+  leads_reviewed: 0
+  pass_count: 0
+  pass_rate: 0.0
+  last_run: null
+  parameters:
+    selectors:
+      container: .opportunity, .job
+      title: h3, h4
+      company: .org
+      link: a
+  notes: Recoding America - Take Action
+  tags:
+  - civic-tech
+  - government
+
+- name: tech_to_gov
+  source_type: html
+  url: https://www.techtogov.org/
+  enabled: true
+  keywords:
+  - technology
+  - engineer
+  - developer
+  excluded_keywords: []
+  leads_found: 0
+  leads_reviewed: 0
+  pass_count: 0
+  pass_rate: 0.0
+  last_run: null
+  parameters:
+    selectors:
+      container: .job, .listing, article
+      title: h2, h3, .title
+      company: .agency, .department
+      link: a
+  notes: Tech to Gov - government tech transitions
+  tags:
+  - civic-tech
+  - government
+  - career-transition
+
+- name: civic_tech_airtable
+  source_type: airtable
+  url: https://airtable.com/universe/exp8LkpapvedfTi6k/navigating-the-field-of-civic-tech
+  enabled: false
+  keywords: []
+  excluded_keywords: []
+  leads_found: 0
+  leads_reviewed: 0
+  pass_count: 0
+  pass_rate: 0.0
+  last_run: null
+  parameters:
+    api_key_required: true
+    note: Requires Airtable personal access token
+  notes: Civic Tech Companies & Organizations list on Airtable Universe
+  tags:
+  - civic-tech
+  - airtable
+
+# Nonprofit Sources
+- name: idealist
+  source_type: html
+  url: https://www.idealist.org/
+  enabled: true
+  keywords:
+  - technology
+  - software
+  - engineer
+  excluded_keywords: []
+  leads_found: 0
+  leads_reviewed: 0
+  pass_count: 0
+  pass_rate: 0.0
+  last_run: null
+  parameters:
+    selectors:
+      container: div[class*='job'], div[class*='listing']
+      title: h2, h3, a
+      company: span[class*='org'], div[class*='company']
+      link: a
+  notes: Idealist nonprofit jobs
+  tags:
+  - nonprofit
+  - social-impact

@@ -53,6 +53,17 @@ class LeadSource(str, Enum):
     GITHUB_JOBS = "github_jobs"
     COMPANY_SITE = "company_site"
     REFERRAL = "referral"
+    # Civic tech / Government
+    GOVERNMENT = "government"
+    USAJOBS = "usajobs"
+    # Nonprofit
+    NONPROFIT = "nonprofit"
+    IDEALIST = "idealist"
+    # Startup / VC
+    STARTUP = "startup"
+    YCOMBINATOR = "ycombinator"
+    WELLFOUND_ANGEL = "wellfound"
+    SCITECH_VC = "scitech_vc"
     OTHER = "other"
 
 

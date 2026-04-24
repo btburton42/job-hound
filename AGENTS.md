@@ -16,6 +16,9 @@ job_hound/
 ├── discovery/          # Job source discovery modules
 │   ├── base.py         # Abstract base classes
 │   ├── aggregators.py  # Remote.co, Remotive, We Work Remotely
+│   ├── civic_tech.py   # Government/civic tech sources
+│   ├── civic_tech_extended.py  # Extended civic tech boards
+│   ├── nonprofit_vc.py # Nonprofit and VC-backed companies
 │   ├── linkedin.py     # LinkedIn (requires auth)
 │   └── hn_jobs.py      # Hacker News hiring threads
 ├── processing/         # Data processing modules
@@ -28,7 +31,8 @@ job_hound/
 │   ├── database.py      # SQLAlchemy with SQLite/Postgres
 │   └── cache.py         # Redis/memory caching
 ├── config/             # Configuration
-│   └── settings.py     # Pydantic settings with PII protection
+│   ├── settings.py     # Pydantic settings with PII protection
+│   └── feeds.py        # YAML feed configuration
 └── cli.py              # Typer CLI interface
 ```
 
@@ -58,19 +62,160 @@ job_hound/
 - Easy to add new sources/filters/exporters
 - Batch processing with concurrency control
 
-### Discovery Sources
+## Discovery Sources
+
+### Core Tech Sources
 1. **Remotive** - Public API, always available
 2. **Remote.co** - Scraping-based
 3. **We Work Remotely** - RSS feed
 4. **Hacker News** - "Who is Hiring?" threads
 5. **LinkedIn** - Requires authentication (optional)
 
-### Processing Pipeline
+### Civic Tech / Government Sources (`--civic-tech`)
+1. **USAJobs.gov** - Official federal jobs (API)
+2. **US Digital Service (USDS)** - Federal tech modernization (Lever)
+3. **Code for America** - Civic tech nonprofit (Lever)
+4. **TechCongress** - Congressional tech fellows (Lever)
+
+Extended civic tech sources in `data/feeds.yaml`:
+- **BetaNYC** - NYC civic tech community
+- **Cool Govtech** - Curated govtech jobs
+- **Design Gigs for Good** - Design-focused
+- **Digital Rights** - Digital rights jobs
+- **Tekalo** - Tech for good
+- **JusticeTech Download** - Justice tech newsletter
+- **OpenGovJobs** - Government openings
+- **Tech to Gov** - Career transition support
+- **Recoding America** - Federal modernization
+- And more...
+
+### Nonprofit / VC Sources (`--nonprofit-vc`)
+1. **Idealist** - Nonprofit jobs
+2. **Y Combinator** - Startup jobs (Work at a Startup)
+3. **SciTech VC Aggregator** - VC-backed science/tech companies:
+   - Breakthrough Energy (climate)
+   - Commonwealth Fusion (energy)
+   - Helion Energy (fusion)
+   - Relativity Space (aerospace)
+   - Anduril (defense)
+   - Palantir (data)
+   - Scale AI (AI/ML)
+   - OpenAI, Anthropic (AI safety)
+4. **Impact Investing** - Social enterprise jobs
+
+## Processing Pipeline
 1. **Discovery** - Fetch from all sources
 2. **Deduplication** - xxhash-based with URL matching
 3. **Enrichment** - Salary extraction, normalization
-4. **Filtering** - User-defined criteria
+4. **Filtering** - User-defined criteria + learned preferences
 5. **Export** - Terminal or PDF
+
+## Feed Testing & Profiling
+
+### Test a Feed URL
+
+```bash
+# Test a job board
+uv run job-hound test-feed https://jobs.lever.co/example
+
+# Specify content type
+uv run job-hound test-feed https://example.com/jobs --type json
+
+# List known civic tech feeds
+uv run job-hound test-feed --list-known
+```
+
+The tester will:
+1. Validate the URL
+2. Fetch content with proper headers
+3. Detect content type (JSON, RSS, HTML)
+4. Parse structure and extract job listings
+5. Generate a code snippet for implementing the parser
+
+### Profile and Save Feeds
+
+Profile a new feed and automatically save it to `data/feeds.yaml`:
+
+```bash
+# Profile and save a feed
+uv run job-hound profile https://jobs.company.com --name my-company --tag civic-tech
+
+# Profile without saving (dry run)
+uv run job-hound profile https://jobs.company.com --no-save
+
+# Profile with auto-generated name
+uv run job-hound profile https://jobs.company.com
+```
+
+### Bulk Import Feeds
+
+Import multiple feeds from a YAML/JSON file:
+
+```bash
+# Import from YAML file
+uv run job-hound import-feeds feeds_to_import.yaml
+
+# Preview without saving (dry run)
+uv run job-hound import-feeds feeds_to_import.yaml --dry-run
+
+# Add tags to all imported feeds
+uv run job-hound import-feeds feeds_to_import.yaml --tag civic-tech --tag nonprofit
+```
+
+Example `feeds_to_import.yaml`:
+```yaml
+- url: https://jobs.codeforamerica.org/
+  name: code_for_america
+  tags: [civic-tech, nonprofit]
+  
+- url: https://www.tekalo.org/
+  name: tekalo
+  tags: [civic-tech, tech-for-good]
+  
+- url: https://jobs.lever.co/usds
+  name: usds
+  tags: [government, civic-tech]
+```
+
+### Feed Management
+
+```bash
+# List all configured feeds
+uv run job-hound feeds list
+
+# Add a new feed manually
+uv run job-hound feeds add --name my-feed --url https://jobs.example.com
+
+# Enable/disable feeds
+uv run job-hound feeds enable --name my-feed
+uv run job-hound feeds disable --name my-feed
+
+# Remove a feed
+uv run job-hound feeds remove --name my-feed
+```
+
+### Feed Configuration File (`data/feeds.yaml`)
+
+Feeds are stored in `data/feeds.yaml` with full configuration:
+
+```yaml
+- name: betanyc
+  source_type: html
+  url: https://talk.beta.nyc/c/jobs
+  enabled: true
+  keywords: [technology, engineer]
+  tags: [civic-tech, nyc]
+  leads_found: 0
+  leads_reviewed: 0
+  pass_count: 0
+  pass_rate: 0.0
+  parameters:
+    selectors:
+      container: tr
+      title: td:nth-child(1)
+      company: td:nth-child(2)
+  notes: BetaNYC civic tech community jobs board
+```
 
 ## Commands
 
@@ -87,6 +232,15 @@ uv run job-hound discover "software engineer" --interactive
 uv run job-hound filter --min-salary 150000 --tech python --tech aws
 uv run job-hound stats
 uv run job-hound export my_jobs.pdf --since-days 14
+
+# Test and profile feeds
+uv run job-hound test-feed https://jobs.example.com
+uv run job-hound profile https://jobs.example.com --name example --tag civic-tech
+uv run job-hound feeds list
+
+# Review mode (Phase 2)
+uv run job-hound review --limit 50
+uv run job-hound review-stats
 
 # Development
 uv run pytest tests/ -v
@@ -112,6 +266,10 @@ job-hound stats
 
 # Export
 job-hound export my_jobs.pdf --since-days 14
+
+# Test and profile feeds
+job-hound test-feed https://jobs.example.com
+job-hound profile https://jobs.example.com --name example
 ```
 
 ## Testing
@@ -122,6 +280,48 @@ coverage run -m pytest
 coverage report
 ```
 
+## Phase 2: Feedback Loop & Learning
+
+Added interactive review system with ML-based personalization:
+
+### Review Commands
+
+```bash
+# Review pending leads interactively
+uv run job-hound review --limit 50
+
+# View review stats and learned patterns
+uv run job-hound review-stats
+```
+
+### How It Works
+
+1. **Review Mode**: Shows unreviewed leads one-by-one
+   - Press `p` (pass), `f` (fail), or `s` (skip)
+   - Select criteria tags (e.g., "Good Salary", "Interesting Tech")
+   - Add optional notes
+
+2. **Learning**: Automatically extracts patterns from your reviews
+   - Technologies you like/dislike
+   - Companies you prefer/avoid
+   - Keywords in titles and descriptions
+   - Salary preferences
+
+3. **Discovery Filtering**: New discoveries automatically filtered by:
+   - Learned preferences (deal breakers, liked tech)
+   - Pattern scoring (ML-based match prediction)
+   - Company ratings (pass/fail history)
+
+### Data Storage (PII Protected)
+
+| Table | Purpose |
+|-------|---------|
+| `job_reviews` | Your pass/fail decisions |
+| `learned_patterns` | Extracted ML patterns |
+| `company_ratings` | Company reputation scores |
+| `user_preferences` | Aggregated preferences |
+| `feeds.yaml` | Source configuration |
+
 ## Future Enhancements
 
 - Add more sources (Indeed, GitHub Jobs API)
@@ -129,3 +329,4 @@ coverage report
 - Application tracking
 - Interview scheduling integration
 - Salary trend analysis
+- Web UI for review dashboard
